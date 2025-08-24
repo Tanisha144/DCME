@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "canisters/registry",
+    "canisters/treasury",
+    "canisters/storage",
+]
+resolver = "2"

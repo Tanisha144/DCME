@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "dfx": "0.20.0",
+  "canisters": {
+    "registry": {
+      "type": "rust",
+      "main": "canisters/registry/src/lib.rs",
+      "candid": "candid/registry.did",
+      "build": "cargo build --target wasm32-unknown-unknown --release",
+      "wasm": ".dfx/wasm/registry.wasm"
+    },
+    "treasury": {
+      "type": "rust",
+      "main": "canisters/treasury/src/lib.rs",
+      "candid": "candid/treasury.did",
+      "build": "cargo build --target wasm32-unknown-unknown --release",
+      "wasm": ".dfx/wasm/treasury.wasm"
+    },
+    "storage": {
+      "type": "rust",
+      "main": "canisters/storage/src/lib.rs",
+      "candid": "candid/storage.did",
+      "build": "cargo build --target wasm32-unknown-unknown --release",
+      "wasm": ".dfx/wasm/storage.wasm"
+    }
+  },
+  "defaults": {
+    "build": {
+      "packtool": "cargo"
+    }
+  },
+  "networks": {
+    "local": {
+      "bind": "127.0.0.1:8000",
+      "type": "ephemeral"
+    }
+  }
+}

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCME | Decentralized Content Monetization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            background-color: #f9fafb;
+        }
+        
+        .content-card {
+            transition: all 0.2s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+        
+        .content-image {
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/321328ea-d797-4502-b373-95601aab1058.png" alt="Minimalist DCME logo with geometric shapes in purple" class="w-8 h-8 rounded">
+                <h1 class="text-lg font-medium">DCME</h1>
+            </div>
+            <button id="connectWallet" class="px-4 py-2 bg-primary-600 text-white text-sm rounded hover:bg-primary-700 transition">
+                Connect Wallet
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero -->
+        <section class="max-w-4xl mx-auto text-center mb-12">
+            <div class="mb-6">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ecf667ff-26d6-4566-aa74-08ed2862c7be.png" alt="Abstract digital artwork representing decentralized content with interconnected nodes and flowing data" class="w-full rounded-lg content-image mx-auto">
+            </div>
+            <h2 class="text-2xl md:text-3xl font-medium text-gray-900 mb-3">Monetize your content directly</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                A decentralized platform for creators to publish, protect and profit from their work
+            </p>
+        </section>
+
+        <!-- Creator Dashboard (Hidden by default) -->
+        <section id="creatorDashboard" class="hidden mb-12">
+            <div class="bg-white rounded-lg border border-gray-100 p-6 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-medium">Your content</h3>
+                    <button id="openUploadModal" class="px-4 py-2 bg-primary-600 text-white text-sm rounded hover:bg-primary-700 transition">
+                        Upload new
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="creatorContentList">
+                    <!-- Content will load here after wallet connection -->
+                    <div class="content-card bg-white rounded-lg border border-gray-100 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3b8594a4-79bc-4d1b-b45a-d1754502ab76.png" alt="Empty state illustration suggesting content upload with simple line art of upload arrow" class="w-full content-image">
+                        <div class="p-4 text-center">
+                            <p class="text-gray-500 text-sm">Connect your wallet to view your content</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace -->
+        <section>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+                <h3 class="text-xl font-medium mb-4 sm:mb-0">Explore content</h3>
+                <div class="relative w-full sm:w-64">
+                    <input type="text" placeholder="Search..." class="w-full pl-4 pr-10 py-2 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    <svg class="absolute right-3 top-2.5 h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Content Item 1 -->
+                <div class="content-card bg-white rounded-lg border border-gray-100 overflow-hidden">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/50659076-7a39-4735-a7ba-fbf8cbc156cc.png" alt="Minimalist futuristic digital artwork with geometric shapes and soft gradients in purple tones" class="w-full content-image">
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-medium">Neon Geometry</h4>
+                            <span class="text-xs px-2 py-1 bg-primary-100 text-primary-800 rounded">Digital Art</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Abstract exploration of future cities</p>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">@future_artist</span>
+                            <button class="px-3 py-1 bg-primary-600 text-white rounded hover:bg-primary-700 transition">
+                                8 ICP
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Item 2 -->
+                <div class="content-card bg-white rounded-lg border border-gray-100 overflow-hidden">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f9964bb0-96df-46f4-b279-31201bf981bb.png" alt="Minimalist book cover design for Web3 guide with simple blockchain symbols on green background" class="w-full content-image">
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-medium">Web3 Explained</h4>
+                            <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded">E-book</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Understand decentralized technologies</p>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">@web3_writer</span>
+                            <button class="px-3 py-1 bg-primary-600 text-white rounded hover:bg-primary-700 transition">
+                                5 ICP
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Item 3 -->
+                <div class="content-card bg-white rounded-lg border border-gray-100 overflow-hidden">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c526dfbb-0b53-47a7-91ec-30633c8dc7e2.png" alt="Minimalist programming tutorial cover with code snippets in monospace font on blue background" class="w-full content-image">
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-medium">Motoko Basics</h4>
+                            <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded">Tutorial</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Learning ICP smart contracts</p>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">@icp_edu</span>
+                            <button class="px-3 py-1 bg-primary-600 text-white rounded hover:bg-primary-700 transition">
+                                12 ICP
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-medium">Upload content</h3>
+                    <button id="closeUploadModal" class="text-gray-400 hover:text-gray-500">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <form id="contentUploadForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Content type</label>
+                        <select class="w-full px-3 py-2 border rounded text-sm">
+                            <option>Article</option>
+                            <option>Video</option>
+                            <option>Audio</option>
+                            <option>Digital Art</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                        <input type="text" class="w-full px-3 py-2 border rounded text-sm" placeholder="My amazing content">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea rows="3" class="w-full px-3 py-2 border rounded text-sm"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">File</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-dashed border-gray-300 rounded-md">
+                            <div class="space-y-1 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.536-3.536A4 4 0 0024 8.93l-3.536 3.536" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600">
+                                    <label class="relative cursor-pointer bg-white rounded-md font-medium text-primary-600 hover:text-primary-500 focus-within:outline-none">
+                                        <span>Upload a file</span>
+                                        <input type="file" class="sr-only">
+                                    </label>
+                                    <p class="pl-1">or drag and drop</p>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, MP4, PDF up to 10MB</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Price (ICP)</label>
+                            <input type="number" min="0" step="0.01" class="w-full px-3 py-2 border rounded text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Royalty (%)</label>
+                            <input type="number" min="0" max="30" value="10" class="w-full px-3 py-2 border rounded text-sm">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <input type="checkbox" class="h-4 w-4 text-primary-600 border-gray-300 rounded">
+                        <label class="ml-2 block text-xs text-gray-700">
+                            I agree to the <a href="#" class="text-primary-600 hover:text-primary-500">terms</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-2 px-4 bg-primary-600 text-white text-sm rounded hover:bg-primary-700 transition">
+                        Publish content
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg w-full max-w-sm mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-medium">Confirm purchase</h3>
+                    <button id="closePurchaseModal" class="text-gray-400 hover:text-gray-500">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="flex items-start space-x-4 mb-6">
+                    <div class="flex-shrink-0">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/beb48c75-fbad-4594-b382-15ecc6126986.png" alt="Content preview showing abstract purple gradient with geometric shapes" class="w-20 h-20 rounded object-cover">
+                    </div>
+                    <div>
+                        <h4 class="font-medium">Content Title</h4>
+                        <p class="text-sm text-gray-600">by Creator</p>
+                        <p class="text-sm text-gray-500">Category</p>
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4 mb-6 space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Price</span>
+                        <span class="font-medium">5 ICP</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Network fee</span>
+                        <span>0.0001 ICP</span>
+                    </div>
+                    <div class="flex justify-between border-t pt-3 font-medium">
+                        <span>Total</span>
+                        <span>5.0001 ICP</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button id="cancelPurchase" class="flex-1 py-2 px-4 border rounded text-sm hover:bg-gray-50 transition">
+                        Cancel
+                    </button>
+                    <button id="confirmPurchase" class="flex-1 py-2 px-4 bg-primary-600 text-white rounded text-sm hover:bg-primary-700 transition">
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // UI Elements
+        const connectWalletBtn = document.getElementById('connectWallet');
+        const creatorDashboard = document.getElementById('creatorDashboard');
+        const uploadModal = document.getElementById('uploadModal');
+        const openUploadModalBtn = document.getElementById('openUploadModal');
+        const closeUploadModalBtn = document.getElementById('closeUploadModal');
+        const purchaseModal = document.getElementById('purchaseModal');
+        const closePurchaseModalBtn = document.getElementById('closePurchaseModal');
+        const cancelPurchaseBtn = document.getElementById('cancelPurchase');
+        const contentCards = document.querySelectorAll('.content-card button');
+        const contentUploadForm = document.getElementById('contentUploadForm');
+
+        // Simulate wallet connection
+        connectWalletBtn.addEventListener('click', () => {
+            connectWalletBtn.textContent = "0x1a2...b3c4";
+            connectWalletBtn.classList.remove('bg-primary-600');
+            connectWalletBtn.classList.add('bg-gray-200', 'text-gray-800');
+            creatorDashboard.classList.remove('hidden');
+            
+            // Simulate loading creator content
+            setTimeout(() => {
+                document.getElementById('creatorContentList').innerHTML = `
+                    <div class="content-card bg-white rounded-lg border border-gray-100 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d122dde6-bf96-4dc2-ac86-4774b0aaca73.png" alt="Example of uploaded content with purple gradient background" class="w-full content-image">
+                        <div class="p-4">
+                            <h4 class="font-medium mb-1">Data Structures Guide</h4>
+                            <p class="text-xs text-gray-500 mb-3">Uploaded 3 days ago</p>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-600">7 ICP</span>
+                                <span class="text-green-600">3 purchases</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 500);
+        });
+
+        // Modal handlers
+        if (openUploadModalBtn) {
+            openUploadModalBtn.addEventListener('click', () => uploadModal.classList.remove('hidden'));
+        }
+        closeUploadModalBtn.addEventListener('click', () => uploadModal.classList.add('hidden'));
+        closePurchaseModalBtn.addEventListener('click', () => purchaseModal.classList.add('hidden'));
+        cancelPurchaseBtn.addEventListener('click', () => purchaseModal.classList.add('hidden'));
+        
+        // Purchase buttons
+        contentCards.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                purchaseModal.classList.remove('hidden');
+            });
+        });
+
+        // Confirm purchase
+        if (confirmPurchaseBtn) {
+            confirmPurchaseBtn.addEventListener('click', () => {
+                purchaseModal.classList.add('hidden');
+                alert('Purchase complete! Content access granted.');
+            });
+        }
+
+        // Form submission
+        if (contentUploadForm) {
+            contentUploadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                uploadModal.classList.add('hidden');
+                alert('Content submitted to blockchain.');
+            });
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,7 @@
+type Chunk = record { ix: nat32; data: blob };
+
+service : {
+  begin_blob: (nat32) -> (nat64);
+  put_chunk: (nat64, Chunk) -> ();
+  get_chunk: (nat64, nat32) -> (opt blob) query;
+}

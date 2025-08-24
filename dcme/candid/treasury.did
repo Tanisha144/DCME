@@ -1,0 +1,19 @@
+type Account = record { owner: principal; subaccount: opt blob };
+type Share = record { payee: Account; bps: nat16 };
+
+type TransferArg = record {
+  to: Account;
+  amount: nat;
+  fee: opt nat;
+  memo: opt blob;
+  created_at_time: opt nat64;
+  from_subaccount: opt blob;
+};
+
+type SplitItem = record { to: Account; amount: nat; block: nat };
+type SplitResult = record { payouts: vec SplitItem };
+
+service : {
+  init_ledger: (principal) -> ();
+  split_and_pay: (nat, vec Share) -> (variant { Ok: SplitResult; Err: text });
+}

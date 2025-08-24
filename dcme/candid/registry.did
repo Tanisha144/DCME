@@ -1,0 +1,27 @@
+type Account = record { owner: principal; subaccount: opt blob };
+type Share = record { payee: Account; bps: nat16 };
+type LicenseType = variant { personal; commercial; editorial };
+type StoragePtr = variant {
+  ipfs: record { cid: text; sha256: blob };
+  chunks: record { total: nat32; sha256: blob };
+};
+type Price = record { kind: LicenseType; amount_e8s: nat };
+type ContentId = nat;
+type Content = record {
+  id: ContentId;
+  owner: principal;
+  title: text;
+  description: text;
+  tags: vec text;
+  created_at: nat64;
+  storage: StoragePtr;
+  royalty: vec Share;
+  license_prices: vec Price;
+  nft_id: opt nat;
+};
+
+service : {
+  register_content: (text, text, vec text, StoragePtr, vec Share, vec Price) -> (ContentId);
+  get_content: (ContentId) -> (opt Content) query;
+  search: (text, opt text, opt principal) -> (vec Content) query;
+}

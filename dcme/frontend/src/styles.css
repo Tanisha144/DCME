@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0B0F14;
+  --surface: rgba(255,255,255,0.04);
+  --text: #E5E7EB;
+  --accent: #22D3EE;
+}
+
+body { background: var(--bg); color: var(--text); }
+.card { background: var(--surface); border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.btn { background: color-mix(in oklab, var(--accent) 15%, transparent); padding: .6rem 1rem; border-radius: .8rem; }
+.btn:hover { background: color-mix(in oklab, var(--accent) 25%, transparent); }
+.input { background: color-mix(in oklab, white 5%, transparent); border-radius: .8rem; padding: .55rem .8rem; }
